@@ -2,7 +2,11 @@
 
 import type { Config } from "@measured/puck";
 import {ReactNode} from "react";
-
+import { renderReactIcon } from "@/lib/icons/ionicons";
+import { IconPicker } from "@/components/puck/IconPicker";
+import { FileUploaderField } from "@/components/puck/FileUploaderField";
+import { ImageUploaderField } from "@/components/puck/ImageUploaderField";
+import { colors } from "@/components/puck/theme";
 /**
  * WCAG AAA 無障礙設計原則：
  * - 對比度至少 7:1（一般文字）或 4.5:1（大型文字 18px+ 或粗體 14px+）
@@ -77,16 +81,6 @@ type Props = {
     title: string;
     transcript: string;
   };
-  SkipLink: {
-    targetId: string;
-    label: string;
-  };
-  Breadcrumb: {
-    items: {
-      label: string;
-      url: string;
-    }[];
-  };
   TwoColumnLayout: {
     leftContent: string;
     rightContent: string;
@@ -103,40 +97,22 @@ type Props = {
     items: {
       title: string;
       description: string;
-      iconType: "check" | "star" | "heart" | "lightning";
+      icon: string;
     }[];
   };
-};
-
-// ============================================
-// 共用樣式常數（符合 WCAG AAA 對比度 7:1）
-// ============================================
-
-const colors = {
-  // 主要文字色（對比度 > 7:1 與白色背景）
-  textPrimary: "#1a1a1a", // 對比度 ~16:1
-  textSecondary: "#3d3d3d", // 對比度 ~10:1
-  textMuted: "#525252", // 對比度 ~7:1
-
-  // 背景色
-  bgPrimary: "#ffffff",
-  bgSecondary: "#f8f9fa",
-  bgTertiary: "#e9ecef",
-
-  // 強調色（確保與背景對比度 >= 7:1）
-  accent: "#0055a5", // 藍色，對比度 ~7.5:1
-  accentHover: "#003d75",
-  accentFocus: "#002855",
-
-  // 狀態色（與白色背景對比度 >= 7:1）
-  success: "#0a6b3c", // 對比度 ~7.2:1
-  warning: "#7a4d00", // 對比度 ~7.1:1
-  error: "#a51818", // 對比度 ~7.3:1
-  info: "#0055a5", // 對比度 ~7.5:1
-
-  // 邊框
-  border: "#6c757d", // 對比度 ~4.6:1（非文字元素需 3:1）
-  borderLight: "#adb5bd",
+  FileDownloads: {
+    heading: string;
+    description: string;
+    files: {
+      id: string;
+      name: string;
+      url: string;
+      size: string;
+      type: "pdf" | "doc" | "xls" | "ppt" | "zip" | "image" | "other";
+    }[];
+    openInNewTab: boolean;
+    enableDownloadAttr: boolean;
+  };
 };
 
 // ============================================
@@ -339,6 +315,7 @@ const Icon = ({
   return <>{icons[type] || null}</>;
 };
 
+
 // ============================================
 // 共用樣式
 // ============================================
@@ -386,118 +363,6 @@ export const config: Config<Props> = {
   },
 
   components: {
-    // ==========================================
-    // 跳過連結（無障礙必備）
-    // ==========================================
-    SkipLink: {
-      fields: {
-        targetId: {
-          type: "text",
-          label: "目標區塊 ID",
-        },
-        label: {
-          type: "text",
-          label: "連結文字",
-        },
-      },
-      defaultProps: {
-        targetId: "main-content",
-        label: "跳至主要內容",
-      },
-      render: ({ targetId, label }) => (
-        <a
-          href={`#${targetId}`}
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-9999 focus:px-6 focus:py-3 focus:rounded-lg focus:font-semibold focus:text-lg motion-reduce:transition-none"
-          style={{
-            backgroundColor: colors.accent,
-            color: colors.bgPrimary,
-            outline: `3px solid ${colors.accentFocus}`,
-            outlineOffset: "2px",
-          }}
-        >
-          {label}
-        </a>
-      ),
-      label: "跳過連結",
-    },
-
-    // ==========================================
-    // 麵包屑導覽
-    // ==========================================
-    Breadcrumb: {
-      fields: {
-        items: {
-          type: "array",
-          label: "導覽項目",
-          arrayFields: {
-            label: {
-              type: "text",
-              label: "顯示文字",
-            },
-            url: {
-              type: "text",
-              label: "連結網址（最後一項留空）",
-            },
-          },
-        },
-      },
-      defaultProps: {
-        items: [
-          { label: "首頁", url: "/" },
-          { label: "產品", url: "/products" },
-          { label: "目前頁面", url: "" },
-        ],
-      },
-      render: ({ items }) => (
-        <nav
-          aria-label="目前位置"
-          className="py-4 px-6"
-          style={{ backgroundColor: colors.bgSecondary }}
-        >
-          <ol
-            className="flex flex-wrap items-center gap-2 text-base"
-            style={{ color: colors.textSecondary }}
-          >
-            {items.map((item, index) => {
-              const isLast = index === items.length - 1;
-              return (
-                <li key={index} className="flex items-center gap-2">
-                  {index > 0 && (
-                    <span aria-hidden="true" className="select-none">
-                      /
-                    </span>
-                  )}
-                  {isLast || !item.url ? (
-                    <span
-                      aria-current="page"
-                      className="font-semibold"
-                      style={{ color: colors.textPrimary }}
-                    >
-                      {item.label}
-                    </span>
-                  ) : (
-                    <a
-                      href={item.url}
-                      className="underline underline-offset-4 hover:no-underline focus:outline-none focus:ring-2 focus:ring-offset-2 rounded px-1 py-0.5 min-h-11 inline-flex items-center motion-reduce:transition-none"
-                      style={{
-                        color: colors.accent,
-                      }}
-                      onFocus={(e) => {
-                        e.currentTarget.style.outlineColor = colors.accent;
-                      }}
-                    >
-                      {item.label}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      ),
-      label: "麵包屑導覽",
-    },
-
     // ==========================================
     // 大標題區塊
     // ==========================================
@@ -627,8 +492,16 @@ export const config: Config<Props> = {
     ImageFeature: {
       fields: {
         imageUrl: {
-          type: "text",
-          label: "圖片網址",
+          type: "custom",
+          label: "圖片（上傳後自動帶入網址）",
+          render: ({ value, onChange }) => (
+              <div role="group" aria-label="圖片上傳與預覽">
+                <ImageUploaderField
+                    value={typeof value === "string" ? value : ""}
+                    onChange={(nextUrl) => onChange(nextUrl)}
+                />
+              </div>
+          ),
         },
         alt: {
           type: "textarea",
@@ -1577,15 +1450,14 @@ export const config: Config<Props> = {
               type: "textarea",
               label: "功能說明",
             },
-            iconType: {
-              type: "select",
-              label: "圖示",
-              options: [
-                { label: "打勾", value: "check" },
-                { label: "星星", value: "star" },
-                { label: "愛心", value: "heart" },
-                { label: "閃電", value: "lightning" },
-              ],
+            icon: {
+              type: "custom",
+              render: ({ value, onChange }) => (
+                  <IconPicker
+                      value={typeof value === "string" ? value : ""}
+                      onChange={(next) => onChange(next)}
+                  />
+              ),
             },
           },
         },
@@ -1597,17 +1469,17 @@ export const config: Config<Props> = {
           {
             title: "快速設定",
             description: "只需幾分鐘即可完成初始設定，立即開始使用。",
-            iconType: "lightning",
+            icon: "io5:IoFlashOutline",
           },
           {
             title: "安全可靠",
             description: "採用業界最高標準的安全機制，保護您的資料。",
-            iconType: "check",
+            icon: "io5:IoShieldCheckmarkOutline",
           },
           {
             title: "專業支援",
             description: "提供全天候技術支援，確保您的問題即時獲得解決。",
-            iconType: "star",
+            icon: "io5:IoStarOutline",
           },
         ],
       },
@@ -1640,7 +1512,7 @@ export const config: Config<Props> = {
                     }}
                     aria-hidden="true"
                   >
-                    <Icon type={item.iconType} size={24} />
+                    {renderReactIcon(item.icon, 24)}
                   </div>
                   <h3
                     className="text-xl font-bold mb-3"
@@ -1661,6 +1533,175 @@ export const config: Config<Props> = {
         );
       },
       label: "功能列表",
+    },
+
+    // ==========================================
+    // 檔案下載（多檔案清單）
+    // ==========================================
+    FileDownloads: {
+      fields: {
+        heading: { type: "text", label: "大標題" },
+        description: { type: "textarea", label: "說明（選填）" },
+        files: {
+          type: "custom",
+          label: "檔案清單",
+          render: ({ value, onChange }) => (
+              <div role="group" aria-label="檔案上傳與管理">
+                <FileUploaderField
+                    value={Array.isArray(value) ? value : []}
+                    onChange={onChange}
+                />
+              </div>
+          ),
+        },
+
+        openInNewTab: {
+          type: "radio",
+          label: "在新視窗開啟",
+          options: [
+            { label: "是", value: "true" },
+            { label: "否", value: "false" },
+          ],
+        },
+        enableDownloadAttr: {
+          type: "radio",
+          label: "點擊直接下載（加上 download 屬性）",
+          options: [
+            { label: "是", value: "true" },
+            { label: "否", value: "false" },
+          ],
+        },
+      },
+
+      defaultProps: {
+        heading: "檔案下載",
+        description: "請點選下列檔案進行下載。",
+        files: [
+          {
+            id: "file-1",
+            name: "使用手冊.pdf",
+            url: "/files/manual.pdf",
+            size: "1.2MB",
+            type: "pdf",
+          },
+          {
+            id: "file-2",
+            name: "範本.xlsx",
+            url: "/files/template.xlsx",
+            size: "320KB",
+            type: "xls",
+          },
+        ],
+        openInNewTab: false,
+        enableDownloadAttr: true,
+      },
+
+      render: ({ heading, description, files, openInNewTab, enableDownloadAttr }) => {
+        const typeLabelMap: Record<string, string> = {
+          pdf: "PDF",
+          doc: "Word",
+          xls: "Excel",
+          ppt: "PowerPoint",
+          zip: "ZIP",
+          image: "圖片",
+          other: "檔案",
+        };
+
+        const toBool = (v: unknown) => v === true || v === "true";
+        const _openInNewTab = toBool(openInNewTab);
+        const _enableDownloadAttr = toBool(enableDownloadAttr);
+
+        const target = _openInNewTab ? "_blank" : undefined;
+        const rel = _openInNewTab ? "noopener noreferrer" : undefined;
+
+        return (
+            <section className="max-w-3xl mx-auto py-12 px-6">
+              <header className="mb-6">
+                <h2
+                    className="text-2xl md:text-3xl font-bold"
+                    style={{ color: colors.textPrimary }}
+                >
+                  {heading}
+                </h2>
+                {description ? (
+                    <p className="mt-2 text-lg" style={{ color: colors.textSecondary }}>
+                      {description}
+                    </p>
+                ) : null}
+              </header>
+
+              <div
+                  className="rounded-lg overflow-hidden"
+                  style={{ border: `1px solid ${colors.border}` }}
+              >
+                {(!files || files.length === 0) ? (
+                    <div className="p-6" style={{ backgroundColor: colors.bgPrimary }}>
+                      <p className="text-base" style={{ color: colors.textSecondary }}>
+                        尚未新增檔案。
+                      </p>
+                    </div>
+                ) : (
+                    <ul className="divide-y" style={{ backgroundColor: colors.bgPrimary }}>
+                      {files.map((f, idx) => {
+                        const typeLabel = typeLabelMap[f.type] ?? "檔案";
+                        const downloadProps = _enableDownloadAttr
+                            ? { download: f.name || true }
+                            : {};
+
+                        return (
+                            <li key={f.id || `${idx}`} className="p-5">
+                              <a
+                                  href={f.url}
+                                  target={target}
+                                  rel={rel}
+                                  {...downloadProps}
+                                  className="group flex items-center justify-between gap-4 rounded-lg px-3 py-3 focus:outline-none focus:ring-2 focus:ring-offset-2"
+                                  style={{
+                                    color: colors.textPrimary,
+                                  }}
+                                  aria-label={`下載檔案：${f.name || "附件"}`}
+                                  onFocus={(e) => {
+                                    e.currentTarget.style.outlineColor = colors.accentFocus;
+                                  }}
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-lg font-semibold truncate">
+                                    {f.name || "未命名檔案"}
+                                  </div>
+                                  <div
+                                      className="text-sm mt-1"
+                                      style={{ color: colors.textMuted }}
+                                  >
+                                    {typeLabel}{f.size ? ` · ${f.size}` : ""}
+                                  </div>
+                                </div>
+
+                                <span
+                                    className="shrink-0 inline-flex items-center gap-2 text-base font-semibold"
+                                    style={{ color: colors.accent }}
+                                    aria-hidden="true"
+                                >
+                        <Icon type="download" size={18} />
+                        下載
+                      </span>
+                              </a>
+
+                              {!f.url ? (
+                                  <p className="mt-3 text-sm" style={{ color: colors.error }}>
+                                    此檔案缺少 URL，請補上連結才能下載。
+                                  </p>
+                              ) : null}
+                            </li>
+                        );
+                      })}
+                    </ul>
+                )}
+              </div>
+            </section>
+        );
+      },
+
+      label: "檔案下載",
     },
   },
 };

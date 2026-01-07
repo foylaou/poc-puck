@@ -42,21 +42,8 @@ export default function Page() {
   }
 
   return (
-    <main>
-       {/* 頁面標題 (若有) */}
-       {data.root?.props?.title && (
-         <div className="bg-white border-b border-gray-100 py-4 px-6 mb-4">
-           <h1 className="max-w-5xl mx-auto text-xl font-medium text-gray-500">
-             {data.root.props.title}
-           </h1>
-         </div>
-       )}
 
-       {/*
-         Render the content created in Puck.
-         We wrap it in a div if global styles need to be applied,
-         but our components have their own Tailwind classes.
-       */}
+    <main>
        <Render config={config} data={data} />
 
        <div className="fixed bottom-4 right-4 z-50">

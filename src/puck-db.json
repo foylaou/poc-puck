@@ -1,71 +1,16 @@
 {
   "root": {
-    "props": {
-      "title": "我的第一篇文章"
-    }
+    "props": {}
   },
   "content": [
     {
       "type": "HeroBlock",
       "props": {
-        "title": "你好",
-        "subtitle": "渣",
+        "title": "歡迎來到我們的網站",
+        "subtitle": "我們致力於提供最優質的服務與體驗",
         "alignment": "center",
         "headingLevel": "h1",
-        "id": "HeroBlock-c9da453f-bffd-4f66-8b0f-585dbba63fa8"
-      }
-    },
-    {
-      "type": "SkipLink",
-      "props": {
-        "targetId": "main-content",
-        "label": "跳至主要內容",
-        "id": "SkipLink-d19ffc89-47e3-42f2-a081-4248dedc4efa"
-      }
-    },
-    {
-      "type": "Breadcrumb",
-      "props": {
-        "items": [
-          {
-            "label": "首頁",
-            "url": "/"
-          },
-          {
-            "label": "產品",
-            "url": "/products"
-          },
-          {
-            "label": "目前頁面",
-            "url": ""
-          }
-        ],
-        "id": "Breadcrumb-5734ab5a-c451-406d-adf7-e5ebe12c358e"
-      }
-    },
-    {
-      "type": "FeatureList",
-      "props": {
-        "heading": "我們的特色",
-        "headingLevel": "h2",
-        "items": [
-          {
-            "title": "快速設定",
-            "description": "只需幾分鐘即可完成初始設定，立即開始使用。",
-            "iconType": "lightning"
-          },
-          {
-            "title": "安全可靠",
-            "description": "採用業界最高標準的安全機制，保護您的資料。",
-            "iconType": "check"
-          },
-          {
-            "title": "專業支援",
-            "description": "提供全天候技術支援，確保您的問題即時獲得解決。",
-            "iconType": "star"
-          }
-        ],
-        "id": "FeatureList-62872dc7-7af2-47f5-a316-fdc7ad98bcc5"
+        "id": "HeroBlock-f39862f8-907b-4e3a-95cb-276934c229da"
       }
     },
     {
@@ -74,44 +19,7 @@
         "style": "solid",
         "spacing": "medium",
         "ariaHidden": true,
-        "id": "Divider-3bba038e-cdcf-448c-9de1-a1693778169b"
-      }
-    },
-    {
-      "type": "TwoColumnLayout",
-      "props": {
-        "leftContent": "這是左欄的內容。您可以在此放置文字、說明或其他資訊。",
-        "rightContent": "這是右欄的內容。雙欄排版有助於組織資訊，提升閱讀體驗。",
-        "ratio": "67-33",
-        "id": "TwoColumnLayout-c27c9479-7b3f-4f56-a8eb-71ed94d83074"
-      }
-    },
-    {
-      "type": "VideoEmbed",
-      "props": {
-        "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
-        "title": "產品介紹影片",
-        "transcript": "這是影片的逐字稿內容。完整的逐字稿對於聽障使用者至關重要，也有助於搜尋引擎理解影片內容。\n\n[00:00] 開場白\n[00:30] 產品功能介紹\n[02:00] 使用方式說明\n[03:30] 結語",
-        "id": "VideoEmbed-1036ad80-7f62-4752-8f99-6027bdd3ebe9"
-      }
-    },
-    {
-      "type": "ArticleContent",
-      "props": {
-        "content": "請在此輸入您的文章內容。良好的文章結構包含清晰的段落分隔，每段聚焦於一個主題，並使用適當的過渡詞彙連接各段落。\n\n這是第二段的範例內容。保持每段的長度適中，避免過長的段落影響閱讀體驗。",
-        "fontSize": "normal",
-        "id": "ArticleContent-d00ae563-1f7f-47de-8356-53a2dd4384db"
-      }
-    },
-    {
-      "type": "ImageFeature",
-      "props": {
-        "imageUrl": "https://placehold.co/800x600/1a1a1a/ffffff?text=範例圖片",
-        "alt": "這是一張範例圖片，展示產品的主要功能與外觀設計",
-        "imageCaption": "圖1：產品功能展示",
-        "description": "這是一段關於圖片的詳細描述文字。您可以在此說明圖片中的重要內容、背景資訊或相關細節。",
-        "layout": "left",
-        "id": "ImageFeature-853be5d1-48b9-4a1c-b8d3-3a1528338bf7"
+        "id": "Divider-b06dea71-efe7-428f-951f-4d8dca42219d"
       }
     },
     {
@@ -134,116 +42,81 @@
             "answer": "您可以透過以下方式聯繫我們：\n• 電子郵件：support@example.com\n• 客服專線：0800-123-456（週一至週五 9:00-18:00）\n• 線上客服：網站右下角的對話視窗"
           }
         ],
-        "id": "Accordion-00458d7c-4af3-4ac2-a562-98ed5f28c1e2"
-      }
-    },
-    {
-      "type": "DataTable",
-      "props": {
-        "caption": "2024 年度銷售數據",
-        "headers": [
-          {
-            "value": "月份"
-          },
-          {
-            "value": "營業額"
-          },
-          {
-            "value": "成長率"
-          }
-        ],
-        "rows": [
-          {
-            "cells": [
-              {
-                "value": "一月"
-              },
-              {
-                "value": "NT$ 1,200,000"
-              },
-              {
-                "value": "+15%"
-              }
-            ]
-          },
-          {
-            "cells": [
-              {
-                "value": "二月"
-              },
-              {
-                "value": "NT$ 980,000"
-              },
-              {
-                "value": "-5%"
-              }
-            ]
-          },
-          {
-            "cells": [
-              {
-                "value": "三月"
-              },
-              {
-                "value": "NT$ 1,450,000"
-              },
-              {
-                "value": "+22%"
-              }
-            ]
-          }
-        ],
-        "id": "DataTable-883c0c46-940e-46eb-9d6c-29b1ff9bde0a"
-      }
-    },
-    {
-      "type": "Quote",
-      "props": {
-        "text": "設計不只是外觀和感覺，設計是產品如何運作。",
-        "author": "史蒂夫·賈伯斯",
-        "source": "《紐約時報》訪談，2003年",
-        "id": "Quote-f68aa97c-4c41-460a-b6bc-c023c01fa0a1"
-      }
-    },
-    {
-      "type": "ImageFeature",
-      "props": {
-        "imageUrl": "https://placehold.co/600x400",
-        "alt": "範例圖片",
-        "imageCaption": "xxxxx",
-        "description": "這是一段關於圖片的描述文字。",
-        "layout": "left",
-        "id": "ImageFeature-df46182b-62d4-436a-ad6f-206c87df0aca"
-      }
-    },
-    {
-      "type": "ImageFeature",
-      "props": {
-        "imageUrl": "https://placehold.co/600x400",
-        "alt": "範例圖片",
-        "imageCaption": "",
-        "description": "這是一段關於圖片的描述文字。",
-        "layout": "left",
-        "id": "ImageFeature-bd811807-fa48-415e-af3a-dcfb8eedceae"
+        "id": "Accordion-47d20351-37d6-412e-9083-f97150436d58"
       }
     },
     {
       "type": "ArticleContent",
       "props": {
-        "content": "ㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏㄏ",
+        "content": "請在此輸入您的文章內容。良好的文章結構包含清晰的段落分隔，每段聚焦於一個主題，並使用適當的過渡詞彙連接各段落。\n\n這是第二段的範例內容。保持每段的長度適中，避免過長的段落影響閱讀體驗。",
         "fontSize": "normal",
-        "id": "ArticleContent-1b5e249f-b060-4783-b370-a72b6a1e1070"
+        "id": "ArticleContent-37ba147b-699a-4853-96c9-1d922878497d"
+      }
+    },
+    {
+      "type": "ArticleContent",
+      "props": {
+        "content": "請在此輸入您的文章內容。良好的文章結構包含清晰的段落分隔，每段聚焦於一個主題，並使用適當的過渡詞彙連接各段落。\n\n這是第二段的範例內容。保持每段的長度適中，避免過長的段落影響閱讀體驗。",
+        "fontSize": "normal",
+        "id": "ArticleContent-affaf35d-16d5-4283-b087-24546cc18ce6"
       }
     },
     {
       "type": "ImageFeature",
       "props": {
-        "imageUrl": "https://placehold.co/600x400",
-        "alt": "範例圖片",
-        "imageCaption": "",
-        "description": "【【【【",
-        "layout": "top",
-        "id": "ImageFeature-a1b289e3-2135-4281-8bc8-a54b968b3ac5"
+        "imageUrl": "https://placehold.co/800x600/1a1a1a/ffffff?text=範例圖片",
+        "alt": "這是一張範例圖片，展示產品的主要功能與外觀設計",
+        "imageCaption": "圖1：產品功能展示",
+        "description": "這是一段關於圖片的詳細描述文字。您可以在此說明圖片中的重要內容、背景資訊或相關細節。",
+        "layout": "left",
+        "id": "ImageFeature-70e29c83-350f-4a82-99fc-661ae8cedd84"
+      }
+    },
+    {
+      "type": "ImageFeature",
+      "props": {
+        "imageUrl": "https://placehold.co/800x600/1a1a1a/ffffff?text=範例圖片",
+        "alt": "這是一張範例圖片，展示產品的主要功能與外觀設計",
+        "imageCaption": "圖1：產品功能展示",
+        "description": "這是一段關於圖片的詳細描述文字。您可以在此說明圖片中的重要內容、背景資訊或相關細節。",
+        "layout": "left",
+        "id": "ImageFeature-6a1e98a9-8e8e-42db-926c-9b89ed4fa2cb"
+      }
+    },
+    {
+      "type": "FileDownloads",
+      "props": {
+        "heading": "檔案下載",
+        "description": "請點選下列檔案進行下載。",
+        "files": [
+          {
+            "id": "file-1",
+            "name": "使用手冊.pdf",
+            "url": "/files/manual.pdf",
+            "size": "1.2MB",
+            "type": "pdf"
+          },
+          {
+            "id": "file-2",
+            "name": "範本.xlsx",
+            "url": "/files/template.xlsx",
+            "size": "320KB",
+            "type": "xls"
+          }
+        ],
+        "openInNewTab": "false",
+        "enableDownloadAttr": "false",
+        "id": "FileDownloads-92c989c9-a5ef-4038-bb0c-7cef13d93f43"
+      }
+    },
+    {
+      "type": "AlertBanner",
+      "props": {
+        "type": "info",
+        "title": "系統公告",
+        "message": "網站將於 2024 年 12 月 31 日進行例行維護，預計維護時間為 2 小時。",
+        "dismissible": true,
+        "id": "AlertBanner-926cb3e7-6ae0-42fa-a102-7117784eab17"
       }
     }
   ],
